@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgroSupply — Votre partenaire de confiance pour les intrants agricoles de qualité. Engrais, semences, produits phytosanitaires livrés directement chez vous.">
+    <title>AgroSupply — Intrants Agricoles de Qualité</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="invoice.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- NAVIGATION                                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <nav id="main-nav" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" id="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                    <path d="M20 8C20 8 14 16 14 22C14 25.3137 16.6863 28 20 28C23.3137 28 26 25.3137 26 22C26 16 20 8 20 8Z" fill="currentColor" opacity="0.3"/>
+                    <path d="M20 12V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M16 18C18 20 20 20 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M24 16C22 18 20 18 20 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>AgroSupply</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero">Accueil</a></li>
+                <li><a href="#how-it-works">Comment ça marche</a></li>
+                <li><a href="#products">Nos produits</a></li>
+                <li><a href="#testimonials">Avis clients</a></li>
+                <li><a href="app-dashboard.html" class="nav-link-dashboard" style="color: #4ade80; font-weight: 700;">📊 Gestion & Factures</a></li>
+                <li><a href="#" class="nav-cta" id="nav-cta-btn">Commander</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-toggle-btn" id="cart-toggle-btn" aria-label="Voir le panier">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO SECTION                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <img src="hero-bg.jpg" alt="Champs agricoles verdoyants au lever du soleil" loading="eager" fetchpriority="high">
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge animate-fade-up">
+                <span class="badge-dot"></span>
+                Livraison dans tout le pays
+            </div>
+            <h1 class="hero-title animate-fade-up delay-1">
+                Des intrants agricoles <br>
+                <span class="text-gradient">de qualité supérieure</span>
+            </h1>
+            <p class="hero-subtitle animate-fade-up delay-2">
+                Engrais, semences certifiées et produits phytosanitaires — tout ce dont vous avez besoin pour maximiser vos rendements agricoles, livré directement à votre exploitation.
+            </p>
+            <div class="hero-actions animate-fade-up delay-3">
+                <a href="#" class="btn btn-primary" id="hero-cta">
+                    <span>Commander maintenant</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#how-it-works" class="btn btn-glass" id="hero-secondary-cta">
+                    <span>En savoir plus</span>
+                </a>
+            </div>
+
+            <div class="hero-stats animate-fade-up delay-4">
+                <div class="stat">
+                    <span class="stat-number" data-count="500">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Produits disponibles</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-count="2000">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Agriculteurs satisfaits</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-count="48">0</span><span class="stat-unit">h</span>
+                    <span class="stat-label">Délai de livraison</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span>Défiler</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HOW IT WORKS                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag animate-on-scroll">Simple & Rapide</span>
+                <h2 class="section-title animate-on-scroll">Comment ça marche&nbsp;?</h2>
+                <p class="section-subtitle animate-on-scroll">
+                    Commandez vos intrants agricoles en 3 étapes simples et recevez-les directement à votre exploitation.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+                <!-- Step 1 -->
+                <div class="step-card animate-on-scroll" id="step-1">
+                    <div class="step-number">01</div>
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="6" y="6" width="36" height="36" rx="8" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M16 24L22 30L32 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="24" cy="12" r="2" fill="currentColor" opacity="0.4"/>
+                                <circle cx="12" cy="24" r="2" fill="currentColor" opacity="0.4"/>
+                                <circle cx="36" cy="24" r="2" fill="currentColor" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <div class="step-icon-glow"></div>
+                    </div>
+                    <h3 class="step-title">Choisissez vos produits</h3>
+                    <p class="step-description">
+                        Parcourez notre catalogue d'engrais, semences certifiées et produits phytosanitaires. Sélectionnez les intrants adaptés à vos cultures.
+                    </p>
+                </div>
+
+                <!-- Connector -->
+                <div class="step-connector animate-on-scroll">
+                    <svg viewBox="0 0 80 24" fill="none">
+                        <path d="M0 12H72M72 12L60 4M72 12L60 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+                    </svg>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card animate-on-scroll" id="step-2">
+                    <div class="step-number">02</div>
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="8" y="14" width="32" height="24" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M8 22H40" stroke="currentColor" stroke-width="2.5"/>
+                                <rect x="12" y="28" width="10" height="6" rx="1.5" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="34" cy="31" r="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 10L24 14L32 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <div class="step-icon-glow"></div>
+                    </div>
+                    <h3 class="step-title">Passez commande</h3>
+                    <p class="step-description">
+                        Validez votre panier et choisissez votre mode de paiement. Paiement sécurisé par mobile money, virement ou à la livraison.
+                    </p>
+                </div>
+
+                <!-- Connector -->
+                <div class="step-connector animate-on-scroll">
+                    <svg viewBox="0 0 80 24" fill="none">
+                        <path d="M0 12H72M72 12L60 4M72 12L60 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+                    </svg>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card animate-on-scroll" id="step-3">
+                    <div class="step-number">03</div>
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 30L14 30L18 18L30 18L34 30L42 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="16" cy="36" r="4" stroke="currentColor" stroke-width="2.5"/>
+                                <circle cx="32" cy="36" r="4" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M24 10V18" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+                                <path d="M20 14L24 10L28 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <div class="step-icon-glow"></div>
+                    </div>
+                    <h3 class="step-title">Recevez chez vous</h3>
+                    <p class="step-description">
+                        Votre commande est préparée et livrée directement à votre exploitation sous 48h. Suivez votre livraison en temps réel.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-cta animate-on-scroll">
+                <a href="#" class="btn btn-primary btn-large" id="how-it-works-cta">
+                    <span>Découvrir nos produits</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Background decorations -->
+        <div class="section-bg-pattern"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PRODUCTS SECTION                            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="products" class="products">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag animate-on-scroll">Notre Catalogue</span>
+                <h2 class="section-title animate-on-scroll">Nos produits disponibles</h2>
+                <p class="section-subtitle animate-on-scroll">
+                    Des intrants agricoles sélectionnés avec soin pour garantir la meilleure qualité à nos agriculteurs.
+                </p>
+            </div>
+
+            <!-- Product Filter Tabs -->
+            <div class="product-filters animate-on-scroll">
+                <button class="filter-btn active" data-filter="all" id="filter-all">Tous</button>
+                <button class="filter-btn" data-filter="semence" id="filter-semence">Semences</button>
+                <button class="filter-btn" data-filter="engrais" id="filter-engrais">Engrais</button>
+                <button class="filter-btn" data-filter="phyto" id="filter-phyto">Phytosanitaires</button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1 — Semence de Maïs -->
+                <div class="product-card animate-on-scroll" data-category="semence" id="product-1">
+                    <div class="product-badge product-badge-semence">Semence</div>
+                    <div class="product-image">
+                        <img src="product-corn-seeds.jpg" alt="Semence de maïs hybride premium — sac de 5kg" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="#" class="btn btn-primary btn-sm" id="product-1-cta">Ajouter au panier</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Semence certifiée</span>
+                        <h3 class="product-name">Semence de Maïs Hybride</h3>
+                        <p class="product-desc">Variété à haut rendement, adaptée aux zones tropicales. Sac de 5 kg.</p>
+                        <div class="product-footer">
+                            <span class="product-price">15 000 FCFA</span>
+                            <span class="product-unit">/ 5 kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 — Engrais NPK -->
+                <div class="product-card animate-on-scroll" data-category="engrais" id="product-2">
+                    <div class="product-badge product-badge-engrais">Engrais</div>
+                    <div class="product-image">
+                        <img src="product-npk-fertilizer.jpg" alt="Engrais NPK 15-15-15 granulé — sac de 50kg" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="#" class="btn btn-primary btn-sm" id="product-2-cta">Ajouter au panier</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Engrais minéral</span>
+                        <h3 class="product-name">Engrais NPK 15-15-15</h3>
+                        <p class="product-desc">Formule équilibrée pour une croissance optimale. Sac de 50 kg.</p>
+                        <div class="product-footer">
+                            <span class="product-price">25 000 FCFA</span>
+                            <span class="product-unit">/ 50 kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 — Herbicide -->
+                <div class="product-card animate-on-scroll" data-category="phyto" id="product-3">
+                    <div class="product-badge product-badge-phyto">Phytosanitaire</div>
+                    <div class="product-image">
+                        <img src="product-herbicide.jpg" alt="Herbicide sélectif — flacon de 1 litre" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="#" class="btn btn-primary btn-sm" id="product-3-cta">Ajouter au panier</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Produit phytosanitaire</span>
+                        <h3 class="product-name">Herbicide Sélectif</h3>
+                        <p class="product-desc">Élimine les mauvaises herbes sans nuire à vos cultures. Flacon de 1L.</p>
+                        <div class="product-footer">
+                            <span class="product-price">8 500 FCFA</span>
+                            <span class="product-unit">/ 1 L</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 — Semence de Riz -->
+                <div class="product-card animate-on-scroll" data-category="semence" id="product-4">
+                    <div class="product-badge product-badge-semence">Semence</div>
+                    <div class="product-image">
+                        <img src="product-rice-seeds.jpg" alt="Semence de riz premium — sac de 5kg" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="#" class="btn btn-primary btn-sm" id="product-4-cta">Ajouter au panier</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Semence certifiée</span>
+                        <h3 class="product-name">Semence de Riz Premium</h3>
+                        <p class="product-desc">Variété sélectionnée à haut rendement pour riziculture irriguée. Sac de 5 kg.</p>
+                        <div class="product-footer">
+                            <span class="product-price">12 000 FCFA</span>
+                            <span class="product-unit">/ 5 kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 — Engrais Organique -->
+                <div class="product-card animate-on-scroll" data-category="engrais" id="product-5">
+                    <div class="product-badge product-badge-engrais">Engrais</div>
+                    <div class="product-image">
+                        <img src="product-organic-fertilizer.jpg" alt="Engrais organique compost — sac de 10kg" loading="lazy">
+                        <div class="product-overlay">
+                            <a href="#" class="btn btn-primary btn-sm" id="product-5-cta">Ajouter au panier</a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Engrais biologique</span>
+                        <h3 class="product-name">Engrais Organique Compost</h3>
+                        <p class="product-desc">100% naturel, enrichit le sol durablement. Sac de 10 kg.</p>
+                        <div class="product-footer">
+                            <span class="product-price">18 000 FCFA</span>
+                            <span class="product-unit">/ 10 kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TESTIMONIALS SECTION                        -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="testimonials" class="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag animate-on-scroll">Témoignages</span>
+                <h2 class="section-title animate-on-scroll">Ce que disent nos clients</h2>
+                <p class="section-subtitle animate-on-scroll">
+                    Des milliers d'agriculteurs nous font confiance. Découvrez leurs avis.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card animate-on-scroll" id="testimonial-1">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <blockquote class="testimonial-text">
+                        « Depuis que j'utilise les engrais NPK d'AgroSupply, mes rendements de maïs ont augmenté de 40%. La livraison est toujours rapide et les produits sont de très bonne qualité. Je recommande vivement ! »
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <span>MK</span>
+                        </div>
+                        <div class="author-info">
+                            <span class="author-name">Mamadou Konaté</span>
+                            <span class="author-role">Agriculteur — Sikasso</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-decoration"></div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card testimonial-featured animate-on-scroll" id="testimonial-2">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <blockquote class="testimonial-text">
+                        « AgroSupply a révolutionné ma façon de m'approvisionner. Plus besoin de me déplacer en ville, je commande en ligne et je reçois mes semences certifiées et mes produits phytosanitaires directement dans mon village. Le service client est exceptionnel ! »
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar author-avatar-featured">
+                            <span>FS</span>
+                        </div>
+                        <div class="author-info">
+                            <span class="author-name">Fatoumata Sidibé</span>
+                            <span class="author-role">Productrice de riz — Mopti</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-decoration"></div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card animate-on-scroll" id="testimonial-3">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <blockquote class="testimonial-text">
+                        « Les prix sont très compétitifs et la qualité des engrais organiques est irréprochable. Ma coopérative commande régulièrement et nous sommes toujours satisfaits. Le paiement par mobile money est vraiment pratique. »
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <span>OT</span>
+                        </div>
+                        <div class="author-info">
+                            <span class="author-name">Ousmane Traoré</span>
+                            <span class="author-role">Chef de coopérative — Ségou</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-decoration"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Background decoration -->
+        <div class="testimonials-bg-glow"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer id="footer" class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 8C20 8 14 16 14 22C14 25.3137 16.6863 28 20 28C23.3137 28 26 25.3137 26 22C26 16 20 8 20 8Z" fill="currentColor" opacity="0.3"/>
+                        <path d="M20 12V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 18C18 20 20 20 20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M24 16C22 18 20 18 20 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>AgroSupply</span>
+                </a>
+                <p class="footer-tagline">Votre partenaire de confiance pour des récoltes abondantes.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AgroSupply. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CART DRAWER / SIDEBAR                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+        <div class="cart-header">
+            <div class="cart-title-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <h3>Votre Panier (<span id="cart-item-count">0</span>)</h3>
+            </div>
+            <button class="cart-close-btn" id="cart-close-btn" aria-label="Fermer le panier">&times;</button>
+        </div>
+
+        <div class="cart-body" id="cart-body">
+            <div class="cart-empty" id="cart-empty">
+                <div class="cart-empty-icon">🌾</div>
+                <h4>Votre panier est vide</h4>
+                <p>Découvrez nos semences, engrais et produits phytosanitaires pour commencer vos achats.</p>
+                <a href="#products" class="btn btn-primary btn-sm" id="cart-empty-browse-btn">Voir le catalogue</a>
+            </div>
+            <div class="cart-items-list" id="cart-items-list"></div>
+        </div>
+
+        <div class="cart-footer" id="cart-footer">
+            <div class="cart-subtotal">
+                <span>Total estimé :</span>
+                <span class="cart-total-price" id="cart-total-price">0 FCFA</span>
+            </div>
+            <p class="cart-delivery-note">🚚 Livraison calculée à l'étape suivante (sous 48h)</p>
+            <button class="btn btn-primary btn-block" id="cart-checkout-btn">
+                <span>Valider la commande</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CHECKOUT / ORDER MODAL                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="modal-close-btn" aria-label="Fermer">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon">🌱</div>
+                <h3 class="modal-title">Finaliser votre commande</h3>
+                <p class="modal-subtitle">Renseignez vos coordonnées pour la livraison rapide à votre exploitation.</p>
+            </div>
+            <form id="checkout-form" class="checkout-form">
+                <div class="form-group">
+                    <label for="customer-name">Nom complet *</label>
+                    <input type="text" id="customer-name" required placeholder="Ex: Mamadou Diallo">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customer-phone">Numéro de téléphone *</label>
+                        <input type="tel" id="customer-phone" required placeholder="Ex: +223 70 00 00 00">
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-city">Ville / Région *</label>
+                        <input type="text" id="customer-city" required placeholder="Ex: Sikasso, Bamako, Ségou...">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="customer-address">Adresse exacte / Nom de l'exploitation</label>
+                    <input type="text" id="customer-address" placeholder="Ex: Ferme Yeleen, Route de Koutiala">
+                </div>
+                <div class="form-group">
+                    <label>Mode de paiement préféré</label>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="mobile-money" checked>
+                            <span class="option-box">
+                                <strong>Mobile Money</strong>
+                                <small>Orange Money, Wave, Moov</small>
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="delivery">
+                            <span class="option-box">
+                                <strong>À la livraison</strong>
+                                <small>Paiement cash à réception</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="order-summary-box">
+                    <div class="summary-line">
+                        <span>Articles (<span id="modal-item-count">0</span>)</span>
+                        <span id="modal-total-price">0 FCFA</span>
+                    </div>
+                    <div class="summary-line highlight">
+                        <span>Livraison</span>
+                        <span class="text-green">Gratuite / Offerte</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-submit-order" id="submit-order-btn">
+                    <span>Confirmer ma commande</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SUCCESS CONFIRMATION MODAL                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-card modal-success-card">
+            <div class="success-icon">🎉</div>
+            <h3 class="modal-title">Commande & Facture Validées !</h3>
+            <p class="modal-subtitle" id="success-message">Votre commande a été confirmée et la facture par panier a été générée et enregistrée avec succès.</p>
+            <div class="success-details" id="success-details"></div>
+            <div class="success-actions" style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.2rem;">
+                <button class="btn btn-primary btn-block" id="btn-view-cart-invoice">
+                    <span>📄 Voir / Modifier / Imprimer la Facture</span>
+                </button>
+                <button class="btn btn-glass btn-block" id="success-close-btn">
+                    <span>🛍️ Continuer mes achats</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="invoice-manager.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

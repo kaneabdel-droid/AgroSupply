@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+.next/
+dist/
+build/
+
+# Local Environment Variables
+.env.local
+.env*.local
+
+# System & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

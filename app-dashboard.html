@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSupply — Espace de Gestion Commerciale & Facturation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="invoice.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dash-layout">
+        <!-- ─── SIDEBAR ─── -->
+        <aside class="dash-sidebar">
+            <div class="dash-brand">
+                <a href="index.html" class="logo">
+                    <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 8C20 8 14 16 14 22C14 25.3137 16.6863 28 20 28C23.3137 28 26 25.3137 26 22C26 16 20 8 20 8Z" fill="currentColor" opacity="0.3"/>
+                        <path d="M20 12V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>AgroSupply</span>
+                </a>
+                <span class="dash-tag">ERP / Gestion</span>
+            </div>
+
+            <nav class="dash-nav">
+                <button class="nav-item active" data-view="overview">
+                    <span class="nav-icon">📊</span>
+                    <span>Vue d'ensemble</span>
+                </button>
+                <button class="nav-item" data-view="invoices">
+                    <span class="nav-icon">🧾</span>
+                    <span>Factures & Ventes</span>
+                </button>
+                <button class="nav-item" data-view="orders">
+                    <span class="nav-icon">🛒</span>
+                    <span>Commandes</span>
+                </button>
+                <button class="nav-item" data-view="clients">
+                    <span class="nav-icon">👥</span>
+                    <span>Clients</span>
+                </button>
+                <button class="nav-item" data-view="products">
+                    <span class="nav-icon">📦</span>
+                    <span>Produits & Stocks</span>
+                </button>
+                <button class="nav-item" data-view="deliveries">
+                    <span class="nav-icon">🚚</span>
+                    <span>Livraisons</span>
+                </button>
+                <button class="nav-item" data-view="payments">
+                    <span class="nav-icon">💳</span>
+                    <span>Paiements</span>
+                </button>
+                <button class="nav-item" data-view="purchases">
+                    <span class="nav-icon">🏢</span>
+                    <span>Achats & Fournisseurs</span>
+                </button>
+                <button class="nav-item" data-view="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Config Supabase</span>
+                </button>
+            </nav>
+
+            <div class="dash-sidebar-footer">
+                <div class="user-pill" id="sidebar-user-info">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <span class="user-name" id="current-user-name">Non connecté</span>
+                        <span class="user-role" id="current-user-role">Invité</span>
+                    </div>
+                </div>
+                <div class="footer-actions">
+                    <a href="index.html" class="btn btn-sm btn-glass" title="Retour à la boutique">🛍️ Boutique</a>
+                    <button class="btn btn-sm btn-outline" id="btn-logout" title="Déconnexion">🚪</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ─── MAIN CONTENT ─── -->
+        <main class="dash-main">
+            <!-- Header Bar -->
+            <header class="dash-header">
+                <div class="header-title-wrap">
+                    <h1 id="page-title">Vue d'ensemble</h1>
+                    <p class="header-subtitle" id="page-subtitle">Suivi en temps réel de votre activité commerciale et facturation</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="btn-quick-new-invoice">
+                        <span>+ Nouvelle Facture / Vente</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ─── VIEW 1: OVERVIEW ─── -->
+            <section class="dash-view active" id="view-overview">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon icon-revenue">💰</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Chiffre d'Affaires Encaissé</span>
+                            <h3 class="kpi-value" id="kpi-revenue">0 FCFA</h3>
+                            <span class="kpi-trend positive">Total paiements reçus</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon icon-invoiced">🧾</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Facturé</span>
+                            <h3 class="kpi-value" id="kpi-invoiced">0 FCFA</h3>
+                            <span class="kpi-trend" id="kpi-invoices-count">0 factures émises</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon icon-due">⏳</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Créances / En Attente</span>
+                            <h3 class="kpi-value text-danger" id="kpi-due">0 FCFA</h3>
+                            <span class="kpi-trend">Reste à recouvrer</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon icon-stock">📦</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Alertes Stock</span>
+                            <h3 class="kpi-value text-warning" id="kpi-stock-alerts">0</h3>
+                            <span class="kpi-trend">Produits à réapprovisionner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities Grid -->
+                <div class="dash-grid-2">
+                    <div class="dash-card">
+                        <div class="card-header">
+                            <h3>Factures Récentes</h3>
+                            <button class="btn btn-sm btn-glass view-all-btn" data-target="invoices">Voir tout</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-recent-invoices">
+                                <thead>
+                                    <tr>
+                                        <th>N° Facture</th>
+                                        <th>Client</th>
+                                        <th>Date</th>
+                                        <th>Montant</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="card-header">
+                            <h3>Alertes Niveaux de Stock</h3>
+                            <button class="btn btn-sm btn-glass view-all-btn" data-target="products">Gérer</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="table-recent-stock-alerts">
+                                <thead>
+                                    <tr>
+                                        <th>Produit</th>
+                                        <th>Stock Restant</th>
+                                        <th>Seuil Alerte</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 2: INVOICES ─── -->
+            <section class="dash-view" id="view-invoices">
+                <div class="view-toolbar">
+                    <div class="search-box">
+                        <input type="text" id="search-invoices" placeholder="Rechercher par n° de facture, client, téléphone...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="filter-invoice-status" class="form-control">
+                            <option value="">Tous les statuts</option>
+                            <option value="paid">Payée</option>
+                            <option value="partially_paid">Partiellement payée</option>
+                            <option value="issued">En attente</option>
+                        </select>
+                        <button class="btn btn-primary" id="btn-create-invoice-modal">+ Créer une Facture</button>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-all-invoices">
+                            <thead>
+                                <tr>
+                                    <th>N° Facture</th>
+                                    <th>Client</th>
+                                    <th>Ville</th>
+                                    <th>Date</th>
+                                    <th>Total TTC</th>
+                                    <th>Payé</th>
+                                    <th>Statut</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 3: ORDERS ─── -->
+            <section class="dash-view" id="view-orders">
+                <div class="view-toolbar">
+                    <div class="search-box">
+                        <input type="text" id="search-orders" placeholder="Rechercher une commande...">
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-all-orders">
+                            <thead>
+                                <tr>
+                                    <th>N° Commande</th>
+                                    <th>Client / Destinataire</th>
+                                    <th>Téléphone</th>
+                                    <th>Ville</th>
+                                    <th>Total</th>
+                                    <th>Paiement</th>
+                                    <th>Statut</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 4: CLIENTS ─── -->
+            <section class="dash-view" id="view-clients">
+                <div class="view-toolbar">
+                    <div class="search-box">
+                        <input type="text" id="search-clients" placeholder="Rechercher un client...">
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-client-modal">+ Nouveau Client</button>
+                </div>
+                <div class="dash-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-all-clients">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Téléphone</th>
+                                    <th>Email</th>
+                                    <th>Ville / Région</th>
+                                    <th>Exploitation</th>
+                                    <th>Date d'ajout</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 5: PRODUCTS & STOCKS ─── -->
+            <section class="dash-view" id="view-products">
+                <div class="view-toolbar">
+                    <div class="search-box">
+                        <input type="text" id="search-products" placeholder="Rechercher un intrant / produit...">
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-product-modal">+ Ajouter un Produit</button>
+                </div>
+                <div class="dash-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-all-products">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Désignation</th>
+                                    <th>Catégorie</th>
+                                    <th>Prix Vente</th>
+                                    <th>Coût d'achat</th>
+                                    <th>Stock</th>
+                                    <th>Unité</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 6: DELIVERIES ─── -->
+            <section class="dash-view" id="view-deliveries">
+                <div class="view-toolbar">
+                    <h3>Suivi des Expéditions & Chauffeurs</h3>
+                </div>
+                <div class="dash-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-all-deliveries">
+                            <thead>
+                                <tr>
+                                    <th>N° Suivi</th>
+                                    <th>Client</th>
+                                    <th>Téléphone</th>
+                                    <th>Ville de destination</th>
+                                    <th>Chauffeur assigné</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 7: PAYMENTS ─── -->
+            <section class="dash-view" id="view-payments">
+                <div class="view-toolbar">
+                    <h3>Historique des Règlements & Encaissements</h3>
+                    <button class="btn btn-primary" id="btn-record-payment-modal">+ Enregistrer un Paiement</button>
+                </div>
+                <div class="dash-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-all-payments">
+                            <thead>
+                                <tr>
+                                    <th>Réf. Paiement</th>
+                                    <th>Client</th>
+                                    <th>Montant</th>
+                                    <th>Mode</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 8: PURCHASES & SUPPLIERS ─── -->
+            <section class="dash-view" id="view-purchases">
+                <div class="view-toolbar">
+                    <h3>Achats & Réapprovisionnements Fournisseurs</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-outline" id="btn-add-supplier-modal">+ Fournisseur</button>
+                        <button class="btn btn-primary" id="btn-add-purchase-modal">+ Bon d'Achat</button>
+                    </div>
+                </div>
+                <div class="dash-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="table-all-purchases">
+                            <thead>
+                                <tr>
+                                    <th>Réf. Achat</th>
+                                    <th>Fournisseur</th>
+                                    <th>Date</th>
+                                    <th>Montant Total</th>
+                                    <th>Articles</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ─── VIEW 9: CONFIG SUPABASE ─── -->
+            <section class="dash-view" id="view-settings">
+                <div class="dash-card max-w-700">
+                    <h3>Configuration de la Base de Données Supabase</h3>
+                    <p class="text-muted">Connectez votre instance Supabase pour synchroniser vos tables PostgreSQL en temps réel.</p>
+                    
+                    <div class="supabase-status-banner" id="supabase-status-badge">
+                        <span class="status-dot"></span>
+                        <span id="supabase-status-text">Vérification de la connexion...</span>
+                    </div>
+
+                    <form id="form-supabase-config" class="auth-form mt-4">
+                        <div class="form-group">
+                            <label for="cfg-supabase-url">Supabase Project URL *</label>
+                            <input type="url" id="cfg-supabase-url" placeholder="https://xyzcompany.supabase.co" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cfg-supabase-key">Supabase Public Anon Key *</label>
+                            <input type="password" id="cfg-supabase-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span>💾 Enregistrer & Tester la Connexion</span>
+                        </button>
+                    </form>
+
+                    <div class="sql-help-box mt-4">
+                        <h4>📄 Schéma SQL Prêt à l'Emploi</h4>
+                        <p>Le fichier <code>supabase_schema.sql</code> a été généré à la racine de votre projet. Vous pouvez copier son contenu et l'exécuter dans le <strong>SQL Editor</strong> de Supabase.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modale Générique pour Saisie Rapide (Client, Produit, Facture, Paiement, Achat) -->
+    <div class="modal-overlay" id="dash-action-modal">
+        <div class="modal-card" id="dash-action-modal-card">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="invoice-manager.js"></script>
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
